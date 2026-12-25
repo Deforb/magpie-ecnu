@@ -2,7 +2,7 @@
   "name": "magpie-ecnu",
   "version": "3.0.0",
   "type": "module",
-  "main": "./index.mjs",
+  "main": "./plugin/index.mjs",
   "private": true,
   "magpie": {
     "name": "ChatECNU",
@@ -10,5 +10,8 @@
   },
   "dependencies": {
     "playwright-core": "1.66.1"
-  }
+  },
+  "files": [
+    "plugin/*.mjs"
+  ]
 }

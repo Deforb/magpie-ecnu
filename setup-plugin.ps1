@@ -8,7 +8,11 @@ if (Test-Path $providers) {$provider = (Get-Content $providers -Raw | ConvertFro
 if ($provider.chat -and $provider.chat -ne 'https://chat.ecnu.edu.cn/open/api/v1') {throw 'Unexpected ECNU endpoint'}
 New-Item -ItemType Directory -Force $pluginPath | Out-Null
 $node = (Get-Command node.exe -ErrorAction Stop).Source
-Copy-Item "$PSScriptRoot\plugin\package*.json" $pluginPath -Force
+Copy-Item "$PSScriptRoot\package*.json" $pluginPath -Force
+$manifest = Get-Content "$pluginPath\package.json" -Raw | ConvertFrom-Json
+$manifest.main = "./index.mjs"
+$manifest.files = @("*.mjs")
+$manifest | ConvertTo-Json -Depth 8 | Set-Content "$pluginPath\package.json" -Encoding utf8NoBOM
 Push-Location $pluginPath
 try {
     & npm.cmd ci --ignore-scripts --no-audit --no-fund
@@ -36,5 +40,6 @@ if (!$login -and $provider.key) {
 }
 if ($provider.chat) {Write-Host 'Existing custom provider detected. Verify ecnu-plugin before running switch-provider.ps1.'}
 if (!(Get-EcnuLogin)) {Write-Host 'Run magpie plugin login ecnu to enter your ChatECNU key.'}
+
 
 

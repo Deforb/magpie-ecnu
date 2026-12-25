@@ -68,7 +68,7 @@ export async function action(_auth,_provider,{id}) {
   if (id!=='login') throw Error('未知操作')
   if (active(await read(statusFile))) return {message:failures.waiting}
   const dir=fileURLToPath(new URL('.',import.meta.url))
-  const node=(await read(join(dir,'runtime.json')))?.node || process.execPath
+  const node=(await read(join(dir,'runtime.json')))?.node || 'node.exe'
   const started=Date.now()
   await save(statusFile,{state:'opening',started})
   try {
@@ -87,3 +87,4 @@ export async function action(_auth,_provider,{id}) {
     throw Error(failures.failed)
   }
 }
+
