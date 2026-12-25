@@ -1,0 +1,8 @@
+node_modules/
+.env*
+runtime.json
+*.dpapi
+console-v3/
+reading.json
+login.json
+*.log
