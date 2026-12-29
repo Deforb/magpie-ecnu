@@ -1,3 +1,4 @@
+import {showKey} from './credentials.mjs'
 import {spawn} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
@@ -7,7 +8,8 @@ import {querySession} from './quota.mjs'
 
 const actions=[
   {id:'login',label:'登录华师大'},
-  {id:'refresh',label:'刷新额度'}
+  {id:'refresh',label:'刷新额度'},
+  {id:'credentials',label:'查看 API Key'}
 ]
 const failures={
   login:'请点击「登录华师大」完成统一认证',
@@ -60,7 +62,8 @@ export async function usage(_auth,_provider,options={}) {
   }
 }
 
-export async function action(_auth,_provider,{id}) {
+export async function action(getAuth,_provider,{id}) {
+  if (id==='credentials') return showKey(getAuth)
   if (id==='refresh') {
     const result=await usage(null,null,{asked:true})
     return {message:result.error??result.balance}
@@ -87,4 +90,3 @@ export async function action(_auth,_provider,{id}) {
     throw Error(failures.failed)
   }
 }
-

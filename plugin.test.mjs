@@ -19,7 +19,7 @@ test('ECNU 自动读取额度、过期失效、阻止异常重定向、保留 SS
   const quota={used:6000,limit:30000,reset:new Date(Date.now()+86400000).toISOString(),time:Date.now()}
   const initial=await plugin.auth.usage()
   assert.ok(initial.error)
-  assert.deepEqual(initial.actions.map(a=>a.id),['login','refresh'])
+  assert.deepEqual(initial.actions.map(a=>a.id),['login','refresh','credentials'])
   await save(quota)
   const [w]=(await plugin.auth.usage()).windows
   assert.equal(w.used,20)
@@ -49,3 +49,15 @@ test('ECNU 自动读取额度、过期失效、阻止异常重定向、保留 SS
   assert.equal(await res.text(),stream)
 })
 
+test('供应商面板与模型地址一致，未登录时不启动密钥窗口',async ()=>{
+  const {readFile}=await import('node:fs/promises')
+  const {EcnuPlugin}=await import('./plugin/index.mjs')
+  const plugin=await EcnuPlugin()
+  const cfg={}
+  await plugin.config(cfg)
+  const pkg=JSON.parse(await readFile(new URL('./package.json',import.meta.url)))
+  const panel=pkg.magpie.panels.find(p=>p.slot==='provider')
+  const html=await readFile(new URL(panel.file,import.meta.url),'utf8')
+  assert.ok(html.includes('>'+cfg.provider.ecnu.api+'</code>'))
+  await assert.rejects(plugin.auth.action(async()=>null,{}, {id:'credentials'}),/请先连接 ECNU/)
+})

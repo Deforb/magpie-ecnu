@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<script src="_magpie/bridge.js"></script>
+<style>
+body{margin:0;color:var(--magpie-fg,CanvasText);font:13px/1.45 "Segoe UI",sans-serif}
+section{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:3px 1px}
+code{font:12px/1.5 Consolas,monospace;overflow-wrap:anywhere;user-select:text}
+button{border:1px solid color-mix(in srgb,currentColor 24%,transparent);border-radius:7px;background:transparent;color:inherit;padding:5px 10px;cursor:pointer;font:inherit}
+button:hover{background:color-mix(in srgb,currentColor 9%,transparent)}
+span{opacity:.78}small{display:block;overflow-wrap:anywhere}
+@media(max-width:310px){section{grid-template-columns:1fr auto}span{grid-column:1/-1}}
+</style>
+<section>
+<span>Base URL</span><code id="url">https://chat.ecnu.edu.cn/open/api/v1</code><button id="copy">复制</button>
+<span>API Key</span><code>••••••••</code><button id="show">查看与复制</button>
+</section>
+<small role="status"></small>
+<script src="panel.js"></script>
+</html>

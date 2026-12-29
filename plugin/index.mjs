@@ -1,3 +1,4 @@
+import {listenForPanel} from './credentials.mjs'
 import {usage,action} from './account.mjs'
 
 const api = 'https://chat.ecnu.edu.cn/open/api/v1'
@@ -16,7 +17,12 @@ async function signedFetch(key,input,init={}) {
   return fetch(input,{...init,headers,redirect:'error'})
 }
 
-export const EcnuPlugin = async () => ({
+export const EcnuPlugin = async ({directory}={}) => {
+  listenForPanel(directory)
+  return hooks()
+}
+
+const hooks = () => ({
   config: async cfg => {
     cfg.provider ??= {}
     cfg.provider.ecnu = {
@@ -47,4 +53,3 @@ export const EcnuPlugin = async () => ({
     }
   }
 })
-
